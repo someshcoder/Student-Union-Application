@@ -1,118 +1,180 @@
-# TATHYA React Application
+﻿# Student Union Application (TATHYA)
 
-## Overview
-This is a React-based application for the TATHYA platform, which includes both frontend and backend components.
+> A full-stack web application to manage student union activities, events, announcements, and member interactions.
 
-## Prerequisites
-- Node.js (v14 or higher)
-- MongoDB
-- npm or yarn
+---
 
-## Setup Instructions
+## 🔥 What is this?
+This project is a **Student Union Application** built as a full-stack system with:
+- **React + Vite frontend** (user interface)
+- **Node.js + Express backend** (REST API)
+- **MongoDB** database
 
-### 1. Install Dependencies
+It provides a complete platform for organizing clubs/communities, posting announcements, handling event registrations, managing documents/resumes, and supporting moderation/feedback workflows.
 
+✅ **Developed by:** Somesh Bhatnagar
+
+---
+
+## 🚀 Key Features
+- User authentication (signup/login) with JWT
+- Community & club management (create/join/leave)
+- Posts & announcements inside communities
+- Event calendar and event management
+- In-app chat / messaging
+- Notifications dashboard
+- Contact support flow (queries + moderator responses)
+- Document upload & resume management
+- Moderator role with elevated permissions
+- Responsive design for desktop + mobile
+
+---
+
+## � How to Use (Quick Walkthrough)
+1. Sign up or log in.
+2. Create a community (club) or join an existing one.
+3. Post announcements, events, or resources inside your community.
+4. Use the chat and notifications panels to stay connected.
+5. Submit support queries via the contact form and review moderator replies.
+
+---
+
+## �🧠 Project Structure (Overview)
+```
+.
+├── tathya-backend/        # Express API + MongoDB models
+│   ├── controllers/      # Route handlers
+│   ├── models/           # Mongoose schemas
+│   ├── routes/           # API routes
+│   ├── middleware/       # Auth + file upload
+│   └── server.js         # Entry point
+├── tathya-frontend/      # React (Vite) frontend
+│   ├── src/
+│   │   ├── pages/        # App pages (Dashboard, Community, Auth, etc.)
+│   │   ├── components/   # Reusable UI components & layouts
+│   │   ├── services/     # API calls / client-side logic
+│   │   └── context/      # React context providers (Auth / Notifications)
+└── README.md             # This file
+```
+
+---
+
+## 🛠️ Prerequisites
+- Node.js (v14+)
+- npm (or yarn)
+- MongoDB (local or hosted)
+
+---
+
+## 🧩 Setup (Local)
+### 1) Install dependencies
 ```bash
-# Install frontend dependencies
+# From project root
 cd tathya-frontend
 npm install
 
-# Install backend dependencies
 cd ../tathya-backend
 npm install
 ```
 
-### 2. Environment Variables
-
-Create a `.env` file in the `tathya-backend` directory with the following variables:
-
+### 2) Configure environment variables
+#### Backend (`tathya-backend/.env`)
 ```env
 PORT=5000
 MONGODB_URI=mongodb://127.0.0.1:27017/tathya_db
 JWT_SECRET=your_jwt_secret_here
 ```
 
-Create a `.env` file in the `tathya-frontend` directory with:
-
+#### Frontend (`tathya-frontend/.env`)
 ```env
 VITE_API_BASE=http://localhost:5000/api
 ```
 
-### 3. Run the Application
+### 3) Seed initial data (optional)
+The backend includes a seeder script to populate starter communities:
+```bash
+cd tathya-backend
+node seedCommunities.js
+```
 
-#### Backend
+### 4) Run the application
+#### Start backend
 ```bash
 cd tathya-backend
 npm start
 ```
 
-#### Frontend
+#### Start frontend
 ```bash
-cd tathya-frontend
+cd ../tathya-frontend
 npm run dev
 ```
 
-The application will be available at `http://localhost:3000` (or the next available port).
+Open the app in your browser at `http://localhost:3000` (or the port that Vite chooses).
 
-## Testing
+---
 
-### Run Unit Tests
+## 🔌 API Endpoints (Main)
+### Auth
+- `POST /api/auth/signup` — register a new user
+- `POST /api/auth/login` — login and get a JWT
+- `GET /api/auth/profile` — get current user profile (auth required)
+- `PUT /api/auth/profile` — update profile (auth required)
+
+### Communities & Posts
+- `GET /api/communities` — list communities
+- `POST /api/communities` — create community (auth)
+- `GET /api/communities/:id` — community details
+- `POST /api/posts` — create post (auth)
+
+### Contact / Support
+- `POST /api/contact` — submit a query
+- `GET /api/contact` — moderator gets all queries
+- `POST /api/contact/:id/reply` — moderator replies
+
+### Chat
+- `POST /chat` — send messages to chat endpoint
+
+(For the full list, inspect `tathya-backend/routes/`.)
+
+---
+
+## 🧪 Testing
+From the frontend folder:
 ```bash
 cd tathya-frontend
 npm test
 ```
 
-### Run Specific Tests
+Run a specific test:
 ```bash
-# Run only formatTimestamp tests
 npm test src/__tests__/formatTimestamp.test.js
 ```
 
-## Key Features Fixed
+---
 
-### Contact Form Query/Response System
-1. **Fixed "formatTimestamp is not defined" error** in User Dashboard
-2. **Enhanced contact queries display** to show both user submissions and moderator responses
-3. **Improved backend controllers** for better handling of contact form submissions
-4. **Added proper timestamp formatting** across the application
+## 🪲 Troubleshooting
+### MongoDB connection issues
+- Make sure MongoDB is running locally or update `MONGODB_URI` in `tathya-backend/.env`
 
-## Project Structure
-```
-.
-├── tathya-backend/
-│   ├── controllers/
-│   ├── models/
-│   ├── routes/
-│   └── server.js
-├── tathya-frontend/
-│   ├── src/
-│   │   ├── components/
-│   │   ├── pages/
-│   │   ├── services/
-│   │   └── App.jsx
-│   └── vite.config.js
-└── README.md
-```
+### Port conflicts
+- If `http://localhost:5000` is in use, change `PORT` in `tathya-backend/.env`
+- The frontend (Vite) will automatically pick another port if `3000` is taken.
 
-## Contact Form Flow
+---
 
-1. **User submits contact form** via `/contact` or `/contact/authenticated` endpoints
-2. **Moderator receives notification** in their dashboard
-3. **Moderator responds** to the contact form submission
-4. **User views response** in their "My Queries" section of the User Dashboard
+## 🧭 How to Explore the Code
+- Frontend pages live in `tathya-frontend/src/pages/`
+- API routes live in `tathya-backend/routes/`
+- Business logic is in `tathya-backend/controllers/`
+- MongoDB models are in `tathya-backend/models/`
 
-## Troubleshooting
+---
 
-### Port Conflicts
-If you see "Port already in use" errors:
-- Change the PORT in `.env` file for backend
-- The frontend will automatically use the next available port
+## 🙋‍♂️ Credits
+**Developed by:** Somesh Bhatnagar
 
-### MongoDB Connection Issues
-- Ensure MongoDB is running locally
-- Verify the MONGODB_URI in the backend `.env` file
+---
 
-### Common Errors Fixed
-- "formatTimestamp is not defined" - Fixed by adding the function to UserDashboard
-- Contact queries not displaying properly - Fixed by improving parsing logic
-- Timestamp formatting inconsistencies - Fixed by standardizing the formatTimestamp function
+## 📝 Notes
+This project is designed to demonstrate a full-stack approach with real-time interactions, role-based access, and an intuitive UI for student union workflows. Enjoy exploring and extending it!
